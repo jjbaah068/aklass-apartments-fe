@@ -29,7 +29,7 @@ export default function Overview() {
       <Reveal>
         <p className="eyebrow">Overview</p>
         <h2 id={`${id}-title`} className="mt-2 text-h2 md:text-[42px] md:leading-[1.1]">
-          You have the house
+          You have the entire house
         </h2>
 
         <div className="mt-5 max-w-[40rem] space-y-4 text-body-lg text-ink-muted">

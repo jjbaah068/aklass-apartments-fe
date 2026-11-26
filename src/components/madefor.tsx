@@ -1,9 +1,9 @@
 import { useId } from "react";
 import { motion } from "motion/react";
 import { Reveal, RevealList, fadeUp } from "./reveal";
-import familiesImg from "../assets/images/livingroom2.webp"; 
-import groupsImg from "../assets/images/bedroom1.webp"; 
-import workImg from "../assets/images/bedroom4.webp"; 
+import familiesImg from "../assets/images/livingroom-second-1.webp"; 
+import groupsImg from "../assets/images/bedroom-twin-grey-2.webp"; 
+import workImg from "../assets/images/bedroom-double-3.webp"; 
 
 type Audience = {
   title: string;
@@ -26,14 +26,14 @@ const AUDIENCES: Audience[] = [
     body: "Four private bedrooms and two bathrooms for up to seven guests, with a dining area that seats the whole party.",
     points: ["4 private bedrooms", "2 bathrooms", "Sleeps up to 7"],
     image: groupsImg,
-    alt: "Bedroom with two single beds and grey velvet headboards",
+    alt: "Bedroom with two single beds, grey velvet headboards and a desk",
   },
   {
     title: "Contractors & business",
     body: "A desk in every bedroom, fast Wi-Fi, designated parking and a laundry room with washer and tumble dryer.",
     points: ["Desk in every bedroom", "Fast Wi-Fi", "Parking & laundry room"],
     image: workImg,
-    alt: "Bedroom with a work desk and chair by the window",
+    alt: "Double bedroom with a work desk and chair by the window",
   },
 ];
 

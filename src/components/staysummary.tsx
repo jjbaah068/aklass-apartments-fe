@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { EASE } from "./reveal";
 import { formatDateUK, formatGBP, guestLabel, type Quote } from "../lib/booking";
 import { WAKE_UP_MESSAGE, useSlow } from "../lib/hooks";
-import summaryImg from "../assets/images/livingroom3.webp";
+import summaryImg from "../assets/images/livingroom-main.webp";
 
 type Props = {
   checkIn: string | null;
