@@ -10,6 +10,7 @@ import bedroomDouble3 from "./assets/images/bedroom-double-3.webp";
 import bedroomTwinGrey1 from "./assets/images/bedroom-twin-grey-1.webp";
 import bedroomTwinGrey2 from "./assets/images/bedroom-twin-grey-2.webp";
 import bedroomTwinGrey3 from "./assets/images/bedroom-twin-grey-3.webp";
+import bedroomTwinGrey4 from "./assets/images/bedroom-twin-grey-4.webp";
 import bedroomTwinParquet from "./assets/images/bedroom-twin-parquet.webp";
 import bedroomSingle1 from "./assets/images/bedroom-single-1.webp";
 import bedroomSingle2 from "./assets/images/bedroom-single-2.webp";
@@ -20,6 +21,7 @@ import kitchen2 from "./assets/images/kitchen-2.webp";
 import kitchen3 from "./assets/images/kitchen-3.webp";
 import kitchenAppliances from "./assets/images/kitchen-appliances.webp";
 import dining from "./assets/images/dining.webp";
+import dining2 from "./assets/images/dining-2.webp";
 
 /* Bathrooms */
 import bathroom1 from "./assets/images/bathroom-1.webp";
@@ -29,6 +31,9 @@ import bathroom3 from "./assets/images/bathroom-3.webp";
 /* Entrance & hall */
 import hallway1 from "./assets/images/hallway-1.webp";
 import hallway2 from "./assets/images/hallway-2.webp";
+import stairs1 from "./assets/images/stairs-1.webp";
+import stairs2 from "./assets/images/stairs-2.webp";
+import landing from "./assets/images/landing.webp";
 import porch1 from "./assets/images/porch-1.webp";
 import porch2 from "./assets/images/porch-2.webp";
 import rearHallway from "./assets/images/rear-hallway.webp";
@@ -78,6 +83,7 @@ const ALL_ROOMS: Room[] = [
       { src: bedroomDouble3, alt: "Double bedroom with desk, chair and grey curtains" },
       { src: bedroomDouble1, alt: "Double bed beside mirrored wardrobes" },
       { src: bedroomTwinGrey2, alt: "Two single beds with velvet headboards and a desk between them" },
+      { src: bedroomTwinGrey4, alt: "Twin room with two single beds, bedside desk and warm wall art" },
       { src: bedroomTwinGrey3, alt: "Twin beds with patterned throws and a desk between them" },
       { src: bedroomTwinGrey1, alt: "Bedroom with two beds and a grey wardrobe" },
       { src: bedroomTwinParquet, alt: "Two single beds with velvet headboards and a desk under the window" },
@@ -97,6 +103,7 @@ const ALL_ROOMS: Room[] = [
       { src: kitchen3, alt: "Kitchen with oven, microwave and fridge freezer" },
       { src: kitchenAppliances, alt: "Air fryer, toaster and kettle on the kitchen worktop" },
       { src: dining, alt: "Breakfast bar with stools by the window" },
+      { src: dining2, alt: "Dining area with breakfast bar, four stools and a chair" },
     ],
   },
   {
@@ -128,6 +135,9 @@ const ALL_ROOMS: Room[] = [
     photos: [
       { src: hallway1, alt: "Entrance hall with a gold console table at the foot of the stairs" },
       { src: hallway2, alt: "Hallway with gold console, mirror and stairs to the landing" },
+      { src: stairs2, alt: "Carpeted staircase leading up to the first floor" },
+      { src: landing, alt: "Upstairs landing with doors to the bedrooms" },
+      { src: stairs1, alt: "View down the staircase to the entrance hall" },
       { src: porch1, alt: "Bright porch with front door, bench and welcome mat" },
       { src: porch2, alt: "Front porch with welcome mat and window" },
       { src: rearHallway, alt: "Rear hallway with green feature walls" },

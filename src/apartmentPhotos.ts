@@ -1,34 +1,51 @@
-import livingRoom3 from "./assets/images/livingroom-main.webp";
-import bedroom2b from "./assets/images/bedroom-double-2.webp";
-import kitchen8 from "./assets/images/kitchen-1.webp";
-import foyer2 from "./assets/images/hallway-1.webp";
-import exterior2 from "./assets/images/exterior-3.webp";
-import { ROOM_PHOTO_COUNT } from "./roomsdata";
+import { ROOMS, type RoomKey } from "./roomsdata";
 
-export type RoomKey =
-  | "living"
-  | "bedrooms"
-  | "kitchen"
-  | "bathrooms"
-  | "laundry"
-  | "outside"
-  | "entrance"
-  | "details";
+import livingMain from "./assets/images/livingroom-main.webp";
+import exterior3 from "./assets/images/exterior-3.webp";
+import bedroomDouble2 from "./assets/images/bedroom-double-2.webp";
+import kitchen1 from "./assets/images/kitchen-1.webp";
+import garden1 from "./assets/images/garden-1.webp";
+import bedroomTwinGrey4 from "./assets/images/bedroom-twin-grey-4.webp";
+import hallway1 from "./assets/images/hallway-1.webp";
+import livingSecond1 from "./assets/images/livingroom-second-1.webp";
+import bathroom2 from "./assets/images/bathroom-2.webp";
+
+export type { RoomKey };
 
 export type Photo = {
   src: string;
   alt: string;
   room: RoomKey;
+  /** Room tab label, e.g. "Bedrooms" */
+  roomLabel: string;
 };
 
-/** The five photos in the hero mosaic */
-export const HERO_PHOTOS: Photo[] = [
-  { src: livingRoom3, room: "living", alt: "Living room with grey velvet sofa, Smart TV and electric fire" },
-  { src: bedroom2b, room: "bedrooms", alt: "Double bedroom with grey velvet headboard and a work desk" },
-  { src: kitchen8, room: "kitchen", alt: "Modern grey gloss kitchen with oven, hob and white metro tiles" },
-  { src: foyer2, room: "entrance", alt: "Entrance hall with a gold console table at the foot of the stairs" },
-  { src: exterior2, room: "outside", alt: "Front of the house with private driveway parking" },
+/** Every photo on the site, in room order. The gallery and lightbox use this list. */
+export const ALL_PHOTOS: Photo[] = ROOMS.flatMap((r) =>
+  r.photos.map((p) => ({ ...p, room: r.key, roomLabel: r.tab })),
+);
+
+export const TOTAL_PHOTOS = ALL_PHOTOS.length;
+
+/*
+  Photos shown in the apartment hero mosaic, in order.
+  The first is the large tile. Every one must also be in roomsdata.ts.
+*/
+const HERO_SRCS = [
+  livingMain,
+  exterior3,
+  bedroomDouble2,
+  kitchen1,
+  garden1,
+  bedroomTwinGrey4,
+  hallway1,
+  livingSecond1,
+  bathroom2,
 ];
 
-
-export const TOTAL_PHOTOS = ROOM_PHOTO_COUNT;
+/** Hero photos, each with its position in ALL_PHOTOS so a click opens the right one. */
+export const HERO_PHOTOS = HERO_SRCS.map((src) => {
+  const index = ALL_PHOTOS.findIndex((p) => p.src === src);
+  if (index === -1) throw new Error(`Hero photo is missing from roomsdata.ts: ${src}`);
+  return { ...ALL_PHOTOS[index], index };
+});

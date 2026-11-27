@@ -1,7 +1,8 @@
 import { useId, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { EASE, fadeUp, stagger } from "./reveal";
-import { HERO_PHOTOS } from "../apartmentPhotos";
+import { HERO_PHOTOS, TOTAL_PHOTOS } from "../apartmentPhotos";
+import PhotoGallery from "./photogallery";
 
 const FACTS = [
   { label: "4 bedrooms", d: "M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 21v-3M21 21v-3M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M12 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" },
@@ -12,24 +13,23 @@ const FACTS = [
   { label: "Parking", d: "M4 3h16v18H4zM9 17V7h4a3 3 0 0 1 0 6H9" },
 ];
 
-type Props = {
+function GridIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+    </svg>
+  );
+}
 
-  onOpenPhoto?: (index: number) => void;
-  onOpenAll?: () => void;
-};
-
-// function GridIcon() {
-//   return (
-//     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-//       <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
-//     </svg>
-//   );
-// }
-
-export default function ApartmentHero({ onOpenPhoto }: Props) {
+export default function ApartmentHero() {
   const id = useId();
   const trackRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
+  // Gallery: closed, open on the grid (null), or open on one photo (index into ALL_PHOTOS)
+  const [gallery, setGallery] = useState({ open: false, start: null as number | null, key: 0 });
+
+  const openPhoto = (index: number) => setGallery((g) => ({ open: true, start: index, key: g.key + 1 }));
+  const openAll = () => setGallery((g) => ({ open: true, start: null, key: g.key + 1 }));
 
   function handleTrackScroll() {
     const el = trackRef.current;
@@ -85,13 +85,14 @@ export default function ApartmentHero({ onOpenPhoto }: Props) {
         </div>
       </motion.div>
 
-      {/* ---------- Desktop / tablet: mosaic ---------- */}
+      {/* ---------- Desktop / tablet: mosaic ----------
+          Tablet: 1 large + 4 small. Desktop: 1 large + 8 small. */}
       <div className="container-site hidden md:block">
-        <div className="relative grid h-[min(62vh,560px)] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-card">
+        <div className="relative grid h-[min(64vh,580px)] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-card lg:grid-cols-6">
           {/* Large tile */}
           <motion.button
             type="button"
-            onClick={() => onOpenPhoto?.(0)}
+            onClick={() => openPhoto(main.index)}
             aria-label={`Open photo: ${main.alt}`}
             className="group relative col-span-2 row-span-2 overflow-hidden bg-slate-200"
             initial={{ opacity: 0, scale: 1.03 }}
@@ -108,22 +109,22 @@ export default function ApartmentHero({ onOpenPhoto }: Props) {
             <span className="absolute inset-0 bg-navy-950/0 transition-colors duration-300 group-hover:bg-navy-950/10" />
           </motion.button>
 
-          {/* Four small tiles */}
+          {/* Small tiles (the last four only show on wide screens) */}
           {rest.map((p, i) => (
             <motion.button
               key={p.src}
               type="button"
-              onClick={() => onOpenPhoto?.(i + 1)}
+              onClick={() => openPhoto(p.index)}
               aria-label={`Open photo: ${p.alt}`}
-              className="group relative overflow-hidden bg-slate-200"
+              className={`group relative overflow-hidden bg-slate-200 ${i >= 4 ? "hidden lg:block" : ""}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.08 }}
+              transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.06 }}
             >
               <img
                 src={p.src}
                 alt=""
-                loading={i < 2 ? "eager" : "lazy"}
+                loading={i < 4 ? "eager" : "lazy"}
                 decoding="async"
                 className="size-full object-cover transition-transform duration-700 ease-[var(--ease-calm)] group-hover:scale-[1.05]"
               />
@@ -132,17 +133,17 @@ export default function ApartmentHero({ onOpenPhoto }: Props) {
           ))}
 
           {/* View all */}
-          {/* <motion.button
+          <motion.button
             type="button"
-            onClick={() => onOpenAll?.()}
+            onClick={openAll}
             className="btn btn-sm absolute bottom-4 right-4 border-white bg-white/95 text-navy-900 shadow-raised backdrop-blur hover:bg-white"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.6 }}
           >
             <GridIcon />
-            View all photos
-          </motion.button> */}
+            Show all {TOTAL_PHOTOS} photos
+          </motion.button>
         </div>
       </div>
 
@@ -159,7 +160,7 @@ export default function ApartmentHero({ onOpenPhoto }: Props) {
             <button
               key={p.src}
               type="button"
-              onClick={() => onOpenPhoto?.(i)}
+              onClick={() => openPhoto(p.index)}
               aria-label={`Photo ${i + 1} of ${HERO_PHOTOS.length}: ${p.alt}`}
               className="w-full shrink-0 snap-center"
             >
@@ -181,14 +182,14 @@ export default function ApartmentHero({ onOpenPhoto }: Props) {
         >
           {slide + 1} / {HERO_PHOTOS.length}
         </span>
-        {/* <button
+        <button
           type="button"
-          onClick={() => onOpenAll?.()}
+          onClick={openAll}
           className="btn btn-sm absolute bottom-3 left-3 border-white bg-white/95 text-navy-900 shadow-raised"
         >
           <GridIcon />
           All {TOTAL_PHOTOS} photos
-        </button> */}
+        </button>
 
         {/* Dots */}
         <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
@@ -200,6 +201,8 @@ export default function ApartmentHero({ onOpenPhoto }: Props) {
           ))}
         </div>
       </div>
+
+      <PhotoGallery key={gallery.key} open={gallery.open} startIndex={gallery.start} onClose={() => setGallery((g) => ({ ...g, open: false }))} />
     </section>
   );
 }
