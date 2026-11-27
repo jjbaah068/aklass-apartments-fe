@@ -8,7 +8,6 @@ import bedroomDouble1 from "./assets/images/bedroom-double-1.webp";
 import bedroomDouble2 from "./assets/images/bedroom-double-2.webp";
 import bedroomDouble3 from "./assets/images/bedroom-double-3.webp";
 import bedroomTwinGrey1 from "./assets/images/bedroom-twin-grey-1.webp";
-import bedroomTwinGrey2 from "./assets/images/bedroom-twin-grey-2.webp";
 import bedroomTwinGrey3 from "./assets/images/bedroom-twin-grey-3.webp";
 import bedroomTwinGrey4 from "./assets/images/bedroom-twin-grey-4.webp";
 import bedroomTwinParquet from "./assets/images/bedroom-twin-parquet.webp";
@@ -82,7 +81,6 @@ const ALL_ROOMS: Room[] = [
       { src: bedroomDouble2, alt: "Double bed with grey velvet headboard and a work desk by the window" },
       { src: bedroomDouble3, alt: "Double bedroom with desk, chair and grey curtains" },
       { src: bedroomDouble1, alt: "Double bed beside mirrored wardrobes" },
-      { src: bedroomTwinGrey2, alt: "Two single beds with velvet headboards and a desk between them" },
       { src: bedroomTwinGrey4, alt: "Twin room with two single beds, bedside desk and warm wall art" },
       { src: bedroomTwinGrey3, alt: "Twin beds with patterned throws and a desk between them" },
       { src: bedroomTwinGrey1, alt: "Bedroom with two beds and a grey wardrobe" },

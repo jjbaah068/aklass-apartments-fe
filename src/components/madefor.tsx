@@ -2,7 +2,7 @@ import { useId } from "react";
 import { motion } from "motion/react";
 import { Reveal, RevealList, fadeUp } from "./reveal";
 import familiesImg from "../assets/images/livingroom-second-1.webp"; 
-import groupsImg from "../assets/images/bedroom-twin-grey-2.webp"; 
+import groupsImg from "../assets/images/bedroom-twin-grey-4.webp"; 
 import workImg from "../assets/images/bedroom-double-3.webp"; 
 
 type Audience = {
