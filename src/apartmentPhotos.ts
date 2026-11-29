@@ -1,6 +1,6 @@
 import { ROOMS, type RoomKey } from "./roomsdata";
 
-import livingMain from "./assets/images/livingroom-main.webp";
+import livingMain from "./assets/images/livingroom-main-2.webp";
 import exterior3 from "./assets/images/exterior-3.webp";
 import bedroomDouble2 from "./assets/images/bedroom-double-2.webp";
 import kitchen1 from "./assets/images/kitchen-1.webp";

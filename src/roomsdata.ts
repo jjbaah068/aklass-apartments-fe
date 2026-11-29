@@ -1,7 +1,5 @@
 /* Living rooms */
-import livingMain from "./assets/images/livingroom-main.webp";
 import livingMain2 from "./assets/images/livingroom-main-2.webp";
-import livingMain3 from "./assets/images/livingroom-main-3.webp";
 import livingSecond1 from "./assets/images/livingroom-second-1.webp";
 import livingSecond2 from "./assets/images/livingroom-second-2.webp";
 
@@ -89,8 +87,6 @@ const ALL_ROOMS: Room[] = [
     features: ["2 Smart TVs", "Grey velvet seating", "Breakfast bar"],
     photos: [
       { src: livingMain2, alt: "Main living room with grey velvet sofa, Smart TV, electric fire and gold waterfall artwork" },
-      { src: livingMain, alt: "Main living room with grey velvet sofa, Smart TV, electric fire and striped rug" },
-      { src: livingMain3, alt: "Main living room seen from the sofa, with the breakfast bar beyond" },
       { src: livingSecond1, alt: "Bright second living room with Smart TV, window seat and garden door" },
       { src: livingSecond2, alt: "Second living room with wall-mounted Smart TV and large windows" },
     ],

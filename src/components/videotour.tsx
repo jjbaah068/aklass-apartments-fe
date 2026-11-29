@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Reveal } from "./reveal";
-import poster from "../assets/images/livingroom-main.webp";
+import poster from "../assets/images/livingroom-main-2.webp";
 
 export const YOUTUBE_URL = "https://youtube.com/shorts/1vVHA4Kxwi0";
 

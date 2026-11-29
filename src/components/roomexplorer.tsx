@@ -33,7 +33,8 @@ export default function RoomExplorer() {
   const count = room.photos.length;
   const showAll = expanded.has(room.key) || count <= PREVIEW_COUNT;
   const visible = showAll ? room.photos : room.photos.slice(0, PREVIEW_COUNT);
-  const columns = count === 1 ? "columns-1" : count === 2 ? "columns-2" : "columns-2 md:columns-3";
+  // First photo spans the full width; the rest sit two-up underneath (one-up on phones)
+  const columns = count <= 2 ? "columns-1" : "columns-1 sm:columns-2";
 
   function openPhoto(src: string) {
     setViewer((v) => ({ open: true, start: INDEX_BY_SRC.get(src) ?? 0, key: v.key + 1 }));
@@ -132,10 +133,10 @@ export default function RoomExplorer() {
               )}
             </div>
 
-            {/* Photos: whole pictures (never cropped), masonry columns */}
+            {/* Photos: whole pictures (never cropped). Large lead photo, then masonry columns */}
             <ul className={`mt-6 gap-3 ${columns}`} aria-label={`${room.title} photos`}>
               {visible.map((p, i) => (
-                <li key={p.src} className="mb-3 break-inside-avoid">
+                <li key={p.src} className={`mb-3 break-inside-avoid ${i === 0 ? "[column-span:all]" : ""}`}>
                   <button
                     type="button"
                     onClick={() => openPhoto(p.src)}
@@ -147,7 +148,9 @@ export default function RoomExplorer() {
                       alt={p.alt}
                       loading={i < 3 ? "eager" : "lazy"}
                       decoding="async"
-                      className="block h-auto w-full transition-transform duration-700 ease-[var(--ease-calm)] group-hover:scale-[1.03]"
+                      className={`block transition-transform duration-700 ease-[var(--ease-calm)] group-hover:scale-[1.03] ${
+                        i === 0 ? "mx-auto h-auto max-h-[70vh] w-auto max-w-full" : "h-auto w-full"
+                      }`}
                     />
                     <span className="absolute inset-0 bg-navy-950/0 transition-colors duration-300 group-hover:bg-navy-950/15" />
                     <span className="absolute right-2.5 top-2.5 flex size-9 items-center justify-center rounded-full bg-white/95 text-navy-900 opacity-0 shadow-raised transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
