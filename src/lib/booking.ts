@@ -92,7 +92,7 @@ export type PublicSettings = {
 /** The backend's default rules, used in demo mode or if the settings can't be loaded */
 export const DEFAULT_HOUSE_RULES = [
   "No smoking inside the house. Please use the designated smoking area in the garden.",
-  "Quiet hours after 7:00 PM.",
+  "Quiet hours from 7:00 PM to 6:00 AM.",
   "No parties or events.",
   "Only registered guests may stay at the property.",
   "Pets are allowed by prior agreement only.",
@@ -189,7 +189,7 @@ export const ID_RULES = {
   maxBytes: 10 * 1024 * 1024, // 10 MB
   accept: ["image/jpeg", "image/png", "application/pdf"],
   acceptAttr: "image/jpeg,image/png,application/pdf",
-  deleteAfterDays: 30,
+  deleteAfterDays: 15,
 };
 
 export type IdUpload = {

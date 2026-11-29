@@ -69,7 +69,7 @@ const sections: LegalSection[] = [
       <ul>
         <li>Booking and payment records: <strong>6 years</strong> after your stay, for tax and accounting.</li>
         <li>
-          Photo ID: deleted <strong>30 days after your stay</strong>, or straight away if the booking isn't paid. Until then it's
+          Photo ID: deleted <strong>15 days after your stay</strong>, or straight away if the booking isn't paid. Until then it's
           stored encrypted and privately, and only the owner can see it.
         </li>
         <li>Contact messages that didn't lead to a booking: [12 months].</li>

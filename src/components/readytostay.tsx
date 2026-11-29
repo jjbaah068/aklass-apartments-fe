@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import { Reveal, RevealGroup, RevealItem, EASE } from "./reveal";
-import exterior from "../assets/images/exterior-4.webp"; 
+import exterior from "../assets/images/exterior-3.webp"; 
 
 const WHATSAPP_URL = "https://wa.me/447947377995";
 
